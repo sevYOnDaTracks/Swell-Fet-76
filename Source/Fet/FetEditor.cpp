@@ -1,4 +1,5 @@
 #include "FetEditor.h"
+#include "../SwellLang.h"
 
 using namespace juce;
 using namespace swell::analog;
@@ -68,7 +69,8 @@ FetEditor::FetEditor (FetProcessor& p)
         auto& rk = ratioKeys[(size_t) k];
         panel.addAndMakeVisible (rk);
         rk.setBounds (keyX1, keyRows[k], keyW, keyH);
-        rk.setTooltip (String::fromUTF8 ("Maj + clic : toutes les touches enfoncées (All)"));
+        rk.setTooltip (swell::tr ("Shift + click: all buttons in (All)", "Maj + clic : toutes les touches enfoncées (All)",
+                                  "Mayús + clic: todos los botones pulsados (All)"));
         rk.onClick = [this, k]
         {
             const bool all = ModifierKeys::currentModifiers.isShiftDown();

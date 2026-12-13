@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(SwellFET76 VERSION 0.2.0 LANGUAGES C CXX)
+project(SwellFET76 VERSION 0.3.0 LANGUAGES C CXX)
 
 # Swell FET 76 : compresseur analogique. Interface entièrement rendue par le code (textures procédurales,
 # ombres, verre, aiguille VU physique), aucune image bitmap ni SVG.
@@ -45,6 +45,9 @@ function(swell_comp target code product bundle icon)
     COPY_PLUGIN_AFTER_BUILD FALSE)
   target_compile_definitions(${target} PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
   target_include_directories(${target} PRIVATE Source)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /utf-8)   # textes UTF-8 des traductions (SwellLang.h)
+  endif()
   target_link_libraries(${target}
     PRIVATE monocypher juce::juce_audio_utils juce::juce_dsp juce::juce_cryptography
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
@@ -64,6 +67,9 @@ target_sources(PresetTestFET76 PRIVATE Tests/PresetTest.cpp)
 foreach(tool SnapshotFET76 TestFET76 PresetTestFET76)
   target_include_directories(${tool} PRIVATE "${juce_SOURCE_DIR}/modules" Source)
   target_compile_definitions(${tool} PRIVATE JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1)
+  if(MSVC)
+    target_compile_options(${tool} PRIVATE /utf-8)
+  endif()
   target_link_libraries(${tool} PRIVATE SwellFET76)
 endforeach()
 add_test(NAME AudioFET76 COMMAND TestFET76)
